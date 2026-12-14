@@ -1,5 +1,5 @@
 {% set name = "aiofile" %}
-{% set version = "3.12.3" %}
+{% set version = "3.13.0" %}
 {% set python_min = "3.11" %}
 
 
@@ -8,8 +8,8 @@ package:
   version: {{ version }}
 
 source:
-  url: https://pypi.org/packages/source/{{ name[0] }}/{{ name }}/aiofile-{{ version }}.tar.gz
-  sha256: caa6aa746b5e47e2165f7abd741b6415e49cf4d44fddc0f61844612cc3924d41
+  url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/aiofile-{{ version }}.tar.gz
+  sha256: 38a0d5b5620dc22ac9b3035f26be3ce14f84d6a5edb218b018e67b9aaf6ac153
 
 build:
   number: 0
