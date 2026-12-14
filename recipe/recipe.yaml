@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: aiofile
-  version: "3.12.3"
+  version: "3.14.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/aiofile-${{ version }}.tar.gz
-  sha256: caa6aa746b5e47e2165f7abd741b6415e49cf4d44fddc0f61844612cc3924d41
+  sha256: f1ffb649886ebeae06dc7f756d47006310fd1dfa212f42a740e58f01f0ab04e8
 
 build:
   number: 0
@@ -23,8 +23,7 @@ requirements:
     - python ${{ python_min }}.*
     - hatchling
   run:
-    # Conda version of ~=0.12.0
-    - caio >=0.12.0,<0.13.dev0
+    - caio ~=1.0.0
     - python >=${{ python_min }}
 
 tests:
