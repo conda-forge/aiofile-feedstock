@@ -34,6 +34,15 @@ tests:
       python_version:
         - ${{ python_min }}
         - '*'
+  - requirements:
+      run:
+        - pytest >=8.4
+        - pytest-asyncio
+    files:
+      source:
+        - tests/
+    script:
+      - python -m pytest -vv tests -o asyncio_mode=auto
 
 about:
   homepage: http://github.com/mosquito/aiofile
