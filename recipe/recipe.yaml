@@ -1,0 +1,55 @@
+schema_version: 1
+
+context:
+  name: aiofile
+  version: "3.14.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/aiofile-${{ version }}.tar.gz
+  sha256: f1ffb649886ebeae06dc7f756d47006310fd1dfa212f42a740e58f01f0ab04e8
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - pip
+    - python ${{ python_min }}.*
+    - hatchling
+  run:
+    - caio ~=1.0.0
+    - python >=${{ python_min }}
+
+tests:
+  - python:
+      imports:
+        - aiofile
+      pip_check: true
+      python_version:
+        - ${{ python_min }}
+        - '*'
+  - requirements:
+      run:
+        - pytest >=8.4
+        - pytest-asyncio
+    files:
+      source:
+        - tests/
+    script:
+      - python -m pytest -vv tests -o asyncio_mode=auto
+
+about:
+  homepage: http://github.com/mosquito/aiofile
+  summary: Asynchronous file operations.
+  license: Apache-2.0
+  license_file: LICENCE.md
+
+extra:
+  recipe-maintainers:
+    - BastianZim
