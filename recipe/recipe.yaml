@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: aiofile
-  version: "3.14.0"
+  version: "3.14.2"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/aiofile-${{ version }}.tar.gz
-  sha256: f1ffb649886ebeae06dc7f756d47006310fd1dfa212f42a740e58f01f0ab04e8
+  sha256: b654c2995294042dc953b0c67cdfc69f3d7d65ad90b2e356f3232c938afec8b2
 
 build:
   number: 0
